@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARRIO OMNI-HUB | THE FINAL PROTOCOL</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@500&family=Inter:wght@400;700;900&display=swap');
+
+        :root {
+            --bg: #020202;
+            --panel: #0a0a0c;
+            --accent: #bb86fc;
+            --neon: #03dac6;
+            --danger: #ff4d4d;
+            --text: #ffffff;
+            --sub: #555;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: 1px solid rgba(255, 255, 255, 0.08);
+            --glow: 0 0 20px rgba(187, 134, 252, 0.2);
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease-in-out; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- NAVIGATION SIDEBAR --- */
+        .sidebar {
+            width: 320px;
+            background: var(--panel);
+            border-right: var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 25px;
+            z-index: 100;
+        }
+
+        .brand-logo {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 5px;
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            text-shadow: var(--glow);
+        }
+
+        .nav-group { margin-bottom: 35px; }
+        .nav-label { font-size: 0.65rem; color: var(--sub); text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 15px; display: block; }
+        
+        .nav-item {
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: #888;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--glass);
+            color: var(--neon);
+            border: var(--border);
+            box-shadow: var(--glow);
+        }
+
+        /* --- MAIN VIEWPORT --- */
+        .viewport {
+            flex: 1;
+            padding: 60px;
+            overflow-y: auto;
+            background: radial-gradient(circle at top right, #0f051a, #020202);
+            position: relative;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 50px;
+        }
+
+        .dashboard-header h1 { font-size: 2.8rem; margin: 0; font-weight: 900; letter-spacing: -1px; }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            grid-template-rows: auto auto;
+            gap: 35px;
+        }
+
+        .card {
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(30px);
+            border: var(--border);
+            border-radius: 35px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* --- ADVANCED CLOTHING ENGINE --- */
+        .engine-container {
+            height: 450px;
+            background: #000;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px dashed #1a1a1a;
+            overflow: hidden;
+        }
+
+        .engine-canvas {
+            width: 280px;
+            height: 350px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: 5;
+            filter: drop-shadow(0 0 30px rgba(187, 134, 252, 0.3));
+        }
+
+        .silhouette-overlay {
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.04;
+            user-select: none;
+            z-index: 1;
+        }
+
+        .canvas-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* --- TERMINAL & CODES --- */
+        .terminal-box {
+            background: #000;
+            border-radius: 20px;
+            padding: 25px;
+            font-family: 'JetBrains Mono', monospace;
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #111;
+        }
+
+        .code-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #0a0a0a;
+            border-radius: 10px;
+        }
+
+        .code-entry:hover { background: #080808; }
+        .game-name { color: #fff; font-weight: bold; }
+        .code-value { color: var(--neon); cursor: pointer; border: 1px solid var(--neon); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; }
+        .code-value:active { background: var(--neon); color: #000; }
+
+        /* --- ASSET GRID --- */
+        .vault-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .vault-item {
+            background: var(--glass);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: var(--border);
+            cursor: pointer;
+        }
+
+        .vault-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            background: rgba(187, 134, 252, 0.05);
+        }
+
+        .vault-item i { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+
+        /* --- TEAM HUB --- */
+        .admin-footer {
+            margin-top: auto;
+            padding: 25px;
+            background: #000;
+            border-radius: 25px;
+            border: var(--border);
+        }
+
+        .admin-status {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            color: var(--sub);
+        }
+
+        /* --- BUTTONS & INPUTS --- */
+        .btn {
+            padding: 18px;
+            border-radius: 15px;
+            border: none;
+            font-weight: 900;
+            cursor: pointer;
+            font-family: 'Inter';
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-secondary { background: none; border: 1px solid #333; color: #fff; }
+
+        .search-input {
+            width: 100%;
+            background: #000;
+            border: var(--border);
+            padding: 15px 20px;
+            border-radius: 15px;
+            color: var(--neon);
+            margin-bottom: 25px;
+            font-family: 'JetBrains Mono';
+        }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand-logo">BARRIO</div>
+        
+        <div class="nav-group">
+            <span class="nav-label">Creator Core</span>
+            <div class="nav-item active">👕 Shirt Designer</div>
+            <div class="nav-item">👖 Pants Designer</div>
+            <div class="nav-item">💎 Aroma Branding</div>
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-label">Game Intel</span>
+            <div class="nav-item">🔑 Roblox Codes</div>
+            <div class="nav-item">📈 Group Analytics</div>
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-label">The Vault</span>
+            <div class="nav-item">🧬 Anime Memes</div>
+            <div class="nav-item">🔥 Streetwear Assets</div>
+        </div>
+
+        <div class="admin-footer">
+            <span class="nav-label">System Admins</span>
+            <div class="admin-status"><span>mude-d</span><span style="color:var(--neon)">CONNECTED</span></div>
+            <div class="admin-status"><span>OgSì</span><span style="color:var(--neon)">CONNECTED</span></div>
+        </div>
+    </aside>
+
+    <main class="viewport">
+        <div class="dashboard-header">
+            <div>
+                <h1>Omni-Hub v4.0</h1>
+                <p style="color: var(--sub); font-size: 1.1rem; margin-top: 10px;">Complete Production Control for Barrio Till Death.</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="color: var(--neon); font-family: 'JetBrains Mono';">SYSTEM_STABLE</div>
+                <div style="font-size: 0.8rem; color: var(--sub);">March 2026 Build</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            
+            <section class="card" style="grid-row: span 2;">
+                <h2 style="color: var(--accent); margin-bottom: 30px;">Engine: Template Previewer</h2>
+                <div class="engine-container" id="drop-zone">
+                    <div class="silhouette-overlay">👤</div>
+                    <div class="engine-canvas" id="canvas-main"></div>
+                </div>
+
+                <div class="canvas-controls">
+                    <input type="file" id="asset-upload" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('asset-upload').click()">Load 585x559 Asset</button>
+                    <button class="btn btn-secondary" onclick="location.reload()">Kill Process</button>
+                </div>
+
+                <div style="margin-top: 40px; padding: 30px; background: rgba(0,0,0,0.3); border-radius: 25px;">
+                    <h3 style="margin-top:0;">Active Project Manifest</h3>
+                    <div style="color: #888; font-size: 0.9rem; line-height: 1.8;">
+                        • <strong>AROMA:</strong> Streetwear Drop (Puffer + Cargo) - Status: Design<br>
+                        • <strong>SOLAS:</strong> Beauty Care Simulation - Status: Pricing<br>
+                        • <strong>MEMES:</strong> Uchiha/Akatsuki Friend Pack - Status: Ready
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 style="color: var(--neon); margin-bottom: 25px;">Roblox Code Terminal</h2>
+                <input type="text" class="search-input" id="search" placeholder="Search Game..." onkeyup="filterCodes()">
+                
+                <div class="terminal-box" id="code-terminal">
+                    </div>
+            </section>
+
+            <section class="card">
+                <h2 style="margin-bottom: 25px;">Asset Repository</h2>
+                <div class="vault-grid">
+                    <div class="vault-item"><i>🔴</i><strong>Uchiha Crest</strong></div>
+                    <div class="vault-item"><i>☁️</i><strong>Akatsuki</strong></div>
+                    <div class="vault-item"><i>🧥</i><strong>Streetwear</strong></div>
+                    <div class="vault-item"><i>✨</i><strong>Neon Trim</strong></div>
+                    <div class="vault-item"><i>👖</i><strong>Denim Pack</strong></div>
+                    <div class="vault-item"><i>💼</i><strong>SOLAS Logo</strong></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // --- DATA HUB ---
+        const ROBLOX_CODES = [
+            { game: "Blox Fruits", code: "KITT_RESET", reward: "Stats Reset" },
+            { game: "Blade Ball", code: "EASTER2026", reward: "New Sword" },
+            { game: "Pet Sim 99", code: "404ERROR", reward: "Huge Boost" },
+            { game: "Rise of Kingdoms", code: "ROKVICTORY", reward: "Gems" },
+            { game: "All Star TD", code: "newupdate6", reward: "Stardust" },
+            { game: "Fruit Battle", code: "400KWOW", reward: "Gems" },
+            { game: "Bee Swarm", code: "MARCH2026", reward: "Honey" }
+        ];
+
+        // --- RENDER CODES ---
+        function renderCodes() {
+            const terminal = document.getElementById('code-terminal');
+            terminal.innerHTML = ROBLOX_CODES.map(c => `
+                <div class="code-entry">
+                    <span class="game-name">${c.game}</span>
+                    <span class="code-value" onclick="copyCode('${c.code}')">${c.code}</span>
+                </div>
+            `).join('');
+        }
+
+        // --- STUDIO LOGIC ---
+        const uploader = document.getElementById('asset-upload');
+        const canvas = document.getElementById('canvas-main');
+
+        uploader.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = (f) => {
+                canvas.style.backgroundImage = `url(${f.target.result})`;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // --- SEARCH ENGINE ---
+        function filterCodes() {
+            const input = document.getElementById('search').value.toUpperCase();
+            const entries = document.getElementsByClassName('code-entry');
+            for (let i = 0; i < entries.length; i++) {
+                const game = entries[i].getElementsByClassName('game-name')[0].innerText;
+                entries[i].style.display = game.toUpperCase().includes(input) ? "" : "none";
+            }
+        }
+
+        // --- CLIPBOARD ---
+        function copyCode(text) {
+            navigator.clipboard.writeText(text);
+            const notice = document.createElement('div');
+            notice.style = "position:fixed; bottom:20px; right:20px; background:var(--neon); color:#000; padding:15px; border-radius:10px; font-weight:bold; z-index:1000;";
+            notice.innerText = "COPIED TO SYSTEM: " + text;
+            document.body.appendChild(notice);
+            setTimeout(() => notice.remove(), 2000);
+        }
+
+        // Initial Boot
+        renderCodes();
+    </script>
+</body>
+</html>
